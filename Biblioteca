@@ -1,0 +1,151 @@
+class tlivro:
+    titulo = ''
+    autor = ''
+    ano = ''
+    codigo = ''
+    status = 'disponível'
+
+livros = []
+
+#Cadastra o livro usando os atributos da classe tlivro e o adiciona no vetor livros
+def cadastrarLivro(livros):
+    print('\n--- Cadastrar Livro ---')
+    codigo = input('Digite o código do livro: ')
+
+    for i in range(len(livros)):
+        if codigo == livros[i].codigo:
+            print('\nErro: Já existe um livro cadastrado com este código!')
+            return
+
+    liv = tlivro()
+    liv.codigo = codigo
+    liv.titulo = input('Digite o título: ')
+    liv.autor = input('Digite o autor (apenas o primeiro): ')
+    liv.ano = input('Digite o ano de publicação: ')
+    liv.status = 'disponível'
+    livros.append(liv)
+    print('\nLivro cadastrado com sucesso!')
+
+def consultarLivro(livros):
+    print('\n--- Consultar Livro ---')
+    print('1 para buscar por código')
+    print('2 para buscar por autor')
+    opcao = input('Escolha a opção de busca: ')
+
+    if opcao == '1':
+        codigo = input('Digite o código: ')
+        for i in range(len(livros)):
+            if codigo == livros[i].codigo:
+                print(f'\nCódigo: {livros[i].codigo}\nTítulo: {livros[i].titulo}\nAutor: {livros[i].autor}\nAno: {livros[i].ano}\nStatus: {livros[i].status}\n')
+                return
+        print('\nLivro não encontrado')
+
+    if opcao == '2':
+        encontrou = 0
+        autor = input('Digite o nome do autor: ')
+        for i in range(len(livros)):
+            if autor == livros[i].autor:
+                print(f'\nCódigo: {livros[i].codigo}\nTítulo: {livros[i].titulo}\nAno: {livros[i].ano}\nStatus: {livros[i].status}\n')
+                encontrou = 1
+        if encontrou == 0:
+            print('\nLivro não encontrado')
+
+#Altera dados do livro com base no código
+def alterarDados(livros):
+    print('\n--- Alterar Dados ---')
+    codigo = input('Digite o código do livro que deseja alterar: ')
+    for i in range(len(livros)):
+        if codigo == livros[i].codigo:
+            livros[i].titulo = input('Novo título: ')
+            livros[i].autor = input('Novo autor: ')
+            livros[i].ano = input('Novo ano: ')
+            print('Dados alterados com sucesso!')
+            return
+    print('\nLivro não encontrado')
+
+def removerLivro(livros):
+    print('\n--- Remover Livro ---')
+    codigo = input('Digite o código do livro a ser removido: ')
+    for i in range(len(livros)):
+        if codigo == livros[i].codigo:
+            del livros[i]
+            print('\nLivro removido com sucesso!')
+            return
+    print('\nLivro não encontrado')
+
+#Substitui o livro atual pelo seguinte caso seja "maior"
+def ordenarLivros(livros):
+    n = len(livros)
+    for i in range(n):
+        for j in range(0, n - i - 1):
+            if livros[j].titulo > livros[j + 1].titulo:
+                livros[j], livros[j + 1] = livros[j + 1], livros[j]
+
+#Lista todos os livros e exibe em ordem alfabética chamando a função de ordenar livros.
+def listarTodos(livros):
+    print('\n--- Lista de Todos os Livros ---')
+    if len(livros) == 0:
+        print('\nNenhum livro cadastrado.')
+        return
+
+    ordenarLivros(livros)
+    for i in range(len(livros)):
+        print(f'\nTítulo: {livros[i].titulo} \nAno: {livros[i].ano}')
+
+#Funções para solicitar empréstimo e devolução de livro com base no código
+def realizarEmprestimo(livros):
+    print('\n--- Realizar Empréstimo ---')
+    codigo = input('Digite o código do livro: ')
+    for i in range(len(livros)):
+        if codigo == livros[i].codigo:
+            if livros[i].status == 'disponível':
+                livros[i].status = 'emprestado'
+                print('\nEmpréstimo realizado com sucesso!')
+            else:
+                print('\nLivro já emprestado')
+            return
+    print('\nLivro não encontrado')
+
+def realizarDevolucao(livros):
+    print('\n--- Realizar Devolução ---')
+    codigo = input('Digite o código do livro: ')
+    for i in range(len(livros)):
+        if codigo == livros[i].codigo:
+            livros[i].status = 'disponível'
+            print('Devolução realizada com sucesso!')
+            return
+    print('\nLivro não encontrado')
+
+#Menu de opções das funções
+def menu():
+    print('\n1 para cadastrar livro')
+    print('2 para consultar livro')
+    print('3 para alterar dados')
+    print('4 para remover livro')
+    print('5 para listar todos')
+    print('6 para realizar empréstimo')
+    print('7 para realizar devolução')
+    print('8 para sair')
+    op = int(input('Digite qual opção irá utilizar: '))
+    return op
+
+#Início do programa
+while True:
+    op = menu()
+    if op == 8:
+        print('\nPrograma encerrado.')
+        break
+    if op == 1:
+        cadastrarLivro(livros)
+    if op == 2:
+        consultarLivro(livros)
+    if op == 3:
+        alterarDados(livros)
+    if op == 4:
+        removerLivro(livros)
+    if op == 5:
+        listarTodos(livros)
+    if op == 6:
+        realizarEmprestimo(livros)
+    if op == 7:
+        realizarDevolucao(livros)
